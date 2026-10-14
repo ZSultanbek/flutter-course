@@ -78,6 +78,12 @@ class Session {
 
   Countdown countdownAt(DateTime now) => Countdown.of(startsAt, now);
 
+  /// Display order: upcoming sessions by date, past ones last.
+  static int byDatePastLast(Session a, Session b) {
+    if (a.isPast != b.isPast) return a.isPast ? 1 : -1;
+    return a.startsAt.compareTo(b.startsAt);
+  }
+
   Session join(String name) => copyWith(producers: [..._producers, name]);
 
   Session leave(String name) => copyWith(

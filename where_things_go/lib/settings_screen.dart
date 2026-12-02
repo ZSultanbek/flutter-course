@@ -1,5 +1,5 @@
 import 'package:backstage/features/auth/auth_model.dart';
-import 'package:backstage/settings_model.dart';
+import 'package:backstage/features/settings/settings_model.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 

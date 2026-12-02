@@ -1,4 +1,5 @@
 import 'package:backstage/features/auth/auth_model.dart';
+import 'package:backstage/features/settings/about_screen.dart';
 import 'package:backstage/features/settings/settings_model.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -18,6 +19,13 @@ class SettingsScreen extends StatelessWidget {
             subtitle: const Text('For the night shows'),
             value: settings.dark,
             onChanged: settings.setDark,
+          ),
+          ListTile(
+            leading: const Icon(Icons.info_outline),
+            title: const Text('About'),
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (_) => const AboutScreen()),
+            ),
           ),
           ListTile(
             leading: const Icon(Icons.logout),

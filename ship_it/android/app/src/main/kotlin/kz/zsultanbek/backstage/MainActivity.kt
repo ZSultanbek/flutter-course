@@ -1,4 +1,4 @@
-package com.example.backstage
+package kz.zsultanbek.backstage
 
 import io.flutter.embedding.android.FlutterActivity
 

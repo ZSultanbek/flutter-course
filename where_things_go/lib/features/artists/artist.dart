@@ -100,4 +100,12 @@ class Geo {
   );
 
   Map<String, dynamic> toJson() => {'lat': '$lat', 'lng': '$lng'};
+
+  /// -37.3159, 81.1496 → "37.32° S, 81.15° E".
+  String get label {
+    final ns = lat < 0 ? 'S' : 'N';
+    final ew = lng < 0 ? 'W' : 'E';
+    return '${lat.abs().toStringAsFixed(2)}° $ns, '
+        '${lng.abs().toStringAsFixed(2)}° $ew';
+  }
 }

@@ -45,7 +45,7 @@ class ArtistDetailScreen extends StatelessWidget {
           ListTile(
             leading: const Icon(Icons.location_city),
             title: Text(artist.address.city),
-            subtitle: Text('Home studio · ${formatCoords(geo.lat, geo.lng)}'),
+            subtitle: Text('Home studio · ${geo.label}'),
           ),
           ListTile(
             leading: const Icon(Icons.mail_outline),

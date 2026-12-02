@@ -32,6 +32,14 @@ Release APK (arm64): see **Releases** → v1.0.1. It installs on any Android pho
 - storage: shared_preferences (settings), flutter_secure_storage (token), a JSON file cache (offline lineup)
 - `flutter test`: 10 tests (fromJson, model, error mapping with MockClient, one widget test); `tool/check_layers.sh` keeps dependencies pointing down
 
+## Team
+
+| Area | Owner | Reviewer |
+|---|---|---|
+| artists (list, detail, cache, repository) | ZSultanbek | — |
+| auth, settings, profile | ZSultanbek | — |
+| release (signing, environments, icon, splash) | ZSultanbek | — |
+
 ## Pre-release checklist (14 boxes)
 
 Proof for each box is in brackets. Boxes marked **(you)** need the real phone, the backup drive or GitHub.

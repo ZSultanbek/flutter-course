@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:backstage/auth_model.dart';
+import 'package:backstage/features/auth/auth_model.dart';
 import 'package:backstage/core/format/initials.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';

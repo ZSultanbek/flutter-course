@@ -1,4 +1,4 @@
-import 'package:backstage/auth_model.dart';
+import 'package:backstage/features/auth/auth_model.dart';
 import 'package:backstage/features/auth/login_validators.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';

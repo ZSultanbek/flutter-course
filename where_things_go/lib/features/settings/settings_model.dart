@@ -3,7 +3,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 /// Preferences that survive a restart: dark mode.
 class SettingsModel extends ChangeNotifier {
-  final SharedPreferencesAsync _prefs = SharedPreferencesAsync();
+  SettingsModel(this._prefs);
+
+  final SharedPreferencesAsync _prefs;
 
   bool dark = false;
 

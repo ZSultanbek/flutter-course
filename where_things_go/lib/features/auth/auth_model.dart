@@ -3,7 +3,9 @@ import 'package:flutter/foundation.dart';
 
 /// Who is signed in. The token lives in secure storage, never in prefs.
 class AuthModel extends ChangeNotifier {
-  final SecureStore _store = SecureStore();
+  AuthModel(this._store);
+
+  final SecureStore _store;
 
   bool ready = false;
   String? username;

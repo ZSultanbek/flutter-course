@@ -1,6 +1,6 @@
 import 'package:backstage/core/api/api_exception.dart';
 import 'package:backstage/features/artists/artist.dart';
-import 'package:backstage/artist_detail_screen.dart';
+import 'package:backstage/features/artists/artist_detail_screen.dart';
 import 'package:backstage/features/artists/widgets/artist_tile.dart';
 import 'package:backstage/features/artists/artists_model.dart';
 import 'package:backstage/features/artists/festival_stage.dart';

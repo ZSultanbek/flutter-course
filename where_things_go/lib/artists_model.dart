@@ -1,6 +1,6 @@
 import 'package:backstage/core/api/api_exception.dart';
 import 'package:backstage/features/artists/artist.dart';
-import 'package:backstage/artist_repository.dart';
+import 'package:backstage/features/artists/artist_repository.dart';
 import 'package:backstage/features/artists/festival_stage.dart';
 import 'package:flutter/foundation.dart';
 

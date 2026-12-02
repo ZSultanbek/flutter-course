@@ -13,7 +13,8 @@ sealed class ApiException implements Exception {
 
 /// The phone has no network, or the host could not be reached.
 final class NoConnectionException extends ApiException {
-  const NoConnectionException() : super('No connection');
+  const NoConnectionException()
+    : super('The phone could not reach the festival server');
 }
 
 /// The server did not answer within the timeout.

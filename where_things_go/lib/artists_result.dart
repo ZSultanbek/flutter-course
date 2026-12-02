@@ -1,4 +1,4 @@
-import 'package:backstage/artist.dart';
+import 'package:backstage/features/artists/artist.dart';
 
 /// What the repository returns for the lineup: the artists, and whether they
 /// came from the file cache because the network was down.

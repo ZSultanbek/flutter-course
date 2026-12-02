@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:backstage/artist.dart';
+import 'package:backstage/features/artists/artist.dart';
 import 'package:path_provider/path_provider.dart';
 
 /// The last lineup that loaded, saved as JSON in the app's documents folder.

@@ -1,6 +1,6 @@
 import 'package:backstage/core/api/api_client.dart';
 import 'package:backstage/core/api/api_exception.dart';
-import 'package:backstage/artist.dart';
+import 'package:backstage/features/artists/artist.dart';
 import 'package:backstage/artists_cache.dart';
 import 'package:backstage/artists_result.dart';
 import 'package:http/http.dart' as http;

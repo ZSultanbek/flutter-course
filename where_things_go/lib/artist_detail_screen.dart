@@ -1,4 +1,4 @@
-import 'package:backstage/artist.dart';
+import 'package:backstage/features/artists/artist.dart';
 import 'package:backstage/utils.dart';
 import 'package:flutter/material.dart';
 

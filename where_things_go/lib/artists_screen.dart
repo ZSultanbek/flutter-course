@@ -1,5 +1,5 @@
 import 'package:backstage/core/api/api_exception.dart';
-import 'package:backstage/artist.dart';
+import 'package:backstage/features/artists/artist.dart';
 import 'package:backstage/artist_detail_screen.dart';
 import 'package:backstage/artist_tile.dart';
 import 'package:backstage/artists_model.dart';

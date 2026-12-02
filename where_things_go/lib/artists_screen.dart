@@ -3,7 +3,7 @@ import 'package:backstage/features/artists/artist.dart';
 import 'package:backstage/artist_detail_screen.dart';
 import 'package:backstage/artist_tile.dart';
 import 'package:backstage/artists_model.dart';
-import 'package:backstage/helpers.dart';
+import 'package:backstage/features/artists/festival_stage.dart';
 import 'package:backstage/offline_banner.dart';
 import 'package:backstage/profile_screen.dart';
 import 'package:backstage/settings_screen.dart';

@@ -1,4 +1,4 @@
-import 'package:backstage/helpers.dart';
+import 'package:backstage/features/artists/festival_stage.dart';
 
 /// One act on the lineup. The JSON is a jsonplaceholder /users object:
 /// the person is the artist, the company is the record label, the address is

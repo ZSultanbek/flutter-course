@@ -1,4 +1,4 @@
-import 'package:backstage/secure_store.dart';
+import 'package:backstage/core/storage/secure_store.dart';
 import 'package:flutter/foundation.dart';
 
 /// Who is signed in. The token lives in secure storage, never in prefs.

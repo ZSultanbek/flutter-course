@@ -1,4 +1,4 @@
-import 'package:backstage/artists_model.dart';
+import 'package:backstage/features/artists/artists_model.dart';
 import 'package:backstage/artists_screen.dart';
 import 'package:backstage/auth_model.dart';
 import 'package:backstage/login_screen.dart';

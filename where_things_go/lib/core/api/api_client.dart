@@ -9,7 +9,13 @@ import 'package:http/http.dart' as http;
 /// checks the status code and decodes JSON. Every failure leaves it as an
 /// [ApiException].
 class ApiClient {
+  /// Tests pass a `MockClient` here; that is why the client is a parameter.
   ApiClient(this._client, {this.host = 'jsonplaceholder.typicode.com'});
+
+  /// The real network client. Used once, by main.dart, so that `package:http`
+  /// stays inside core/api.
+  ApiClient.live({String host = 'jsonplaceholder.typicode.com'})
+    : this(http.Client(), host: host);
 
   final http.Client _client;
   final String host;

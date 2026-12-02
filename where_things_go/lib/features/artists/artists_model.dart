@@ -7,7 +7,9 @@ import 'package:flutter/foundation.dart';
 /// The lineup screen's state: loading / error / items, plus the search and
 /// the stage filter.
 class ArtistsModel extends ChangeNotifier {
-  final ArtistRepository _repo = ArtistRepository();
+  ArtistsModel(this._repo);
+
+  final ArtistRepository _repo;
 
   List<Artist> items = const [];
   bool loading = false;

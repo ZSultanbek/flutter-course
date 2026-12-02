@@ -1,7 +1,7 @@
 import 'package:backstage/features/artists/artists_model.dart';
 import 'package:backstage/features/artists/artists_screen.dart';
 import 'package:backstage/features/auth/auth_model.dart';
-import 'package:backstage/login_screen.dart';
+import 'package:backstage/features/auth/login_screen.dart';
 import 'package:backstage/settings_model.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';

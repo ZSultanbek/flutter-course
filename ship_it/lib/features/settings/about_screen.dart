@@ -1,7 +1,9 @@
 import 'package:backstage/core/env.dart';
+import 'package:backstage/features/settings/settings_model.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:package_info_plus/package_info_plus.dart';
+import 'package:provider/provider.dart';
 
 /// Which build am I holding? Version, build number, mode, environment, host.
 class AboutScreen extends StatefulWidget {
@@ -23,6 +25,13 @@ class _AboutScreenState extends State<AboutScreen> {
 
   @override
   Widget build(BuildContext context) {
+    // In a debug build the developer switch in Settings may override the host.
+    final devHost = context.select<SettingsModel, String?>((s) => s.devHost);
+    final host = Env.useFakes
+        ? 'fakes (no network)'
+        : kDebugMode && devHost != null
+        ? '$devHost (developer override)'
+        : Env.host;
     return Scaffold(
       appBar: AppBar(title: const Text('About')),
       body: FutureBuilder<PackageInfo>(
@@ -36,8 +45,8 @@ class _AboutScreenState extends State<AboutScreen> {
             children: [
               ListTile(
                 leading: const Icon(Icons.confirmation_number_outlined),
-                title: Text('Version $version'),
-                subtitle: Text('$version · $mode · ${Env.name} · ${Env.host}'),
+                title: Text('Backstage $version'),
+                subtitle: Text('$version · $mode · ${Env.name} · $host'),
               ),
               const ListTile(
                 leading: Icon(Icons.build_outlined),
@@ -49,10 +58,10 @@ class _AboutScreenState extends State<AboutScreen> {
                 title: Text('Environment'),
                 trailing: Text(Env.name),
               ),
-              const ListTile(
-                leading: Icon(Icons.dns_outlined),
-                title: Text('API host'),
-                subtitle: Text(Env.host),
+              ListTile(
+                leading: const Icon(Icons.dns_outlined),
+                title: const Text('API host'),
+                subtitle: Text(host),
               ),
               ListTile(
                 leading: const Icon(Icons.description_outlined),

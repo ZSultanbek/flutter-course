@@ -1,4 +1,4 @@
-import 'package:backstage/api_exception.dart';
+import 'package:backstage/core/api/api_exception.dart';
 import 'package:backstage/artist.dart';
 import 'package:backstage/artist_repository.dart';
 import 'package:backstage/helpers.dart';

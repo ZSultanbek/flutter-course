@@ -6,7 +6,7 @@ import 'package:backstage/features/artists/artists_model.dart';
 import 'package:backstage/features/artists/festival_stage.dart';
 import 'package:backstage/features/artists/widgets/offline_banner.dart';
 import 'package:backstage/profile_screen.dart';
-import 'package:backstage/settings_screen.dart';
+import 'package:backstage/features/settings/settings_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 

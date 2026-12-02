@@ -48,4 +48,10 @@ void main() {
       expect(() => Artist.fromJson(json), throwsA(isA<TypeError>()));
     });
   });
+
+  test('the planted bug: a number where the contract says a string', () {
+    final json = {'lat': -37.3159, 'lng': '81.1496'};
+
+    expect(() => Geo.fromJson(json), throwsA(isA<TypeError>()));
+  });
 }

@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:backstage/core/storage/secure_store.dart';
 import 'package:flutter/foundation.dart';
 
@@ -24,7 +26,7 @@ class AuthModel extends ChangeNotifier {
     await _store.write('token', 'backstage-${name.hashCode}');
     await _store.write('username', name);
     username = name;
-    print('auth: signed in as $name');
+    log('signed in as $name', name: 'backstage.auth');
     notifyListeners();
   }
 

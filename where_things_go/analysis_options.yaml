@@ -9,5 +9,5 @@ analyzer:
 linter:
   rules:
     prefer_const_constructors: true
-    # print() everywhere while the API was being explored in Practice 11.
-    avoid_print: false
+    # No print() in lib/: log() from dart:developer or debugPrint.
+    avoid_print: true

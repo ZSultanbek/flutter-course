@@ -7,6 +7,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 
+import 'artist_test.dart' show user1;
+
 /// A repository whose every request is answered by [handler], not the network.
 HttpArtistRepository repoAnswering(MockClientHandler handler) =>
     HttpArtistRepository(ApiClient(MockClient(handler)));
@@ -32,5 +34,12 @@ void main() {
 
       expect(repo.getById(1), throwsA(isA<NoConnectionException>()));
     });
+  });
+
+  test('a number for lat is BadResponseException, not a crash', () {
+    final broken = user1.replaceFirst('"lat": "-37.3159"', '"lat": -37.3159');
+    final repo = repoAnswering((_) async => http.Response('[$broken]', 200));
+
+    expect(repo.getAll(), throwsA(isA<BadResponseException>()));
   });
 }

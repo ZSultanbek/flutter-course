@@ -1,79 +1,64 @@
-# Backstage — Practice 13: Where Things Go
+# Backstage — a Flutter REST client
 
-The festival lineup app. Artists come from `jsonplaceholder.typicode.com/users`:
+The festival lineup in your pocket: browse the acts, filter them by stage, and keep the lineup when the signal dies in the crowd.
 
-| JSON field | In the app |
+| ![list](docs/list.png) | ![offline](docs/offline.png) |
 |---|---|
-| the person | the artist |
-| `company` | the record label |
-| `address` | the hometown |
-| `geo` | the home studio |
-
-The app has a file cache for offline use, login with secure storage, and a dark-mode setting.
-Nothing new appears on screen in this practice.
-Every file got a place, every model a seam to test through, and every rule a test.
-
-## Where things go
-
-```
-lib/
-  main.dart                       composition root: the only place that picks concrete classes
-  app.dart                        BackstageApp: MaterialApp, theme, login gate
-  core/
-    api/api_client.dart           http.Client, host, _send, _check, _decode
-    api/api_exception.dart        sealed ApiException hierarchy
-    storage/secure_store.dart     flutter_secure_storage wrapper
-    format/initials.dart
-  features/
-    artists/
-      artist.dart                 Artist, Address, Geo + fromJson / toJson
-      festival_stage.dart         FestivalStage enum
-      artist_repository.dart      interface + HttpArtistRepository
-      fake_artist_repository.dart two artists, fail / delay (tests + demo mode)
-      artists_cache.dart          last lineup as a JSON file
-      artists_result.dart
-      artists_model.dart          ChangeNotifier: loading / error / items / search / stage
-      artists_screen.dart
-      artist_detail_screen.dart
-      widgets/                    artist_tile, artist_list, lineup_header, lineup_filters,
-                                  empty_lineup_view, error_view, offline_banner
-    auth/     auth_model.dart  login_screen.dart  login_validators.dart
-    settings/ settings_model.dart  settings_screen.dart
-    profile/  profile_screen.dart
-test/
-  features/artists/artist_test.dart             fromJson: user 1, string id, planted lat
-  features/artists/artists_model_test.dart      items, NoConnection sets error
-  features/artists/artist_repository_test.dart  MockClient: 404, 500, SocketException, bad lat
-  features/artists/artists_screen_test.dart     offline view + Retry
-  fakes/fake_artist_repository.dart
-tool/check_layers.sh
-```
-
-**Dependencies point down:** screens watch models, models use repositories, repositories touch the world.
-`tool/check_layers.sh` proves it, the fake proves the model does not care which repository it got, and the tests prove the rules.
 
 ## Run it
 
 ```
 flutter pub get
-flutter run
-flutter test
-./tool/check_layers.sh
+flutter run                                              # defaults: local, jsonplaceholder.typicode.com
+flutter run --dart-define=USE_FAKES=true                 # no network needed: two artists from a fake
+flutter run --dart-define-from-file=env/local.json       # the local environment
+flutter build apk --release --dart-define-from-file=env/prod.json
 ```
 
-Demo mode (no network): in `lib/main.dart`, swap the `HttpArtistRepository` line for the commented `FakeArtistRepository()` line and its import.
+The release as shipped:
 
-See `NOTES.md` for the arrange-step sentence, widget vs. method, and the annotated trace.
+```
+flutter build apk --release --split-per-abi --obfuscate --split-debug-info=build/symbols \
+  --dart-define-from-file=env/prod.json -P force-version-code-ignoring-abi=true
+```
+
+Release APK (arm64): see **Releases** → v1.0.1. It installs on any Android phone.
+
+## Architecture (five lines)
+
+- `features/<name>/`: screen, ChangeNotifier, repository, per feature (`artists`, `auth`, `settings`, `profile`)
+- `core/api/`: ApiClient with `Uri.https`, a 10 s timeout and a sealed `ApiException`; `core/env.dart` is the only `fromEnvironment`
+- repositories behind interfaces; `FakeArtistRepository` for tests and demo mode (`USE_FAKES`); `main.dart` is the only composition root
+- storage: shared_preferences (settings), flutter_secure_storage (token), a JSON file cache (offline lineup)
+- `flutter test`: 10 tests (fromJson, model, error mapping with MockClient, one widget test); `tool/check_layers.sh` keeps dependencies pointing down
+
+## Pre-release checklist (14 boxes)
+
+Proof for each box is in brackets. Boxes marked **(you)** need the real phone, the backup drive or GitHub.
+
+- [x] 1. **applicationId** is reverse-domain and mine [`kz.zsultanbek.backstage`, `build.gradle.kts`]
+- [x] 2. **Version** comes from pubspec and was bumped [`1.0.1+2`; `aapt`: `versionCode='2' versionName='1.0.1'`]
+- [x] 3. **Signed with my upload key**, not debug [`apksigner`: `CN=Zhanibek Sultanbek, O=KBTU`]
+- [ ] 4. **Key backed up** off this laptop **(you)** [place written in NOTES.md, no password]
+- [x] 5. **No secret ever committed** [`git log --all --diff-filter=A --name-only | grep -e jks -e key.properties` prints nothing]
+- [x] 6. **Production environment** baked in [`env/prod.json`; About shows `prod`]
+- [x] 7. **No developer switch in release** [`if (kDebugMode)` in `settings_screen.dart`]
+- [x] 8. **INTERNET** in the main manifest [`aapt`: `uses-permission: android.permission.INTERNET`]
+- [x] 9. **App name** [`application-label:'Backstage'`, `CFBundleDisplayName`]
+- [x] 10. **Icon**, adaptive on Android [`assets/icon/`, `mipmap-anydpi-v26`]
+- [x] 11. **Splash**, Android 12 included [`assets/splash/`, `values-v31`]
+- [x] 12. **Obfuscated, symbols archived** with the APK [`releases/1.0.1+2/symbols/`]
+- [x] 13. **Quality gates green** [analyze 0, format clean, 10 tests, layers empty; see below]
+- [ ] 14. **Installed from the file on a real phone over mobile data**: first launch, airplane mode, camera denied, rotate, About **(you)** [`screenshot_about_release.png`, `screenshot_release_page.png`]
 
 ## Quality checklist
 
 ```
 $ flutter analyze
-Analyzing where_things_go...                                    
-No issues found! (ran in 1.5s)
+No issues found! (ran in 2.6s)
 
 $ dart format .
-Formatted 33 files (0 changed) in 0.03 seconds.
+Formatted 35 files (0 changed) in 0.15 seconds.
 
 $ flutter test
 00:00 +10: All tests passed!
